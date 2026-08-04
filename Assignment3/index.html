@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Form</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Feedback Form</h1>
+        <form action="" id="feedbackForm">
+
+            <label for="">Student Name</label>
+            <input type="text" name="" id="name">
+            <p class="error" id="nameError"></p>
+
+            <label for="">Email</label>
+            <input type="email" name="" id="email">
+            <p class="error" id="emailError"></p>
+
+            <label for="">Course</label>
+            <select name="" id="course">
+                <option value="">Select Course</option>
+                <option value="">Java</option>
+                <option value="">BEE</option>
+                <option value="">DNN</option>
+                <option value="">CNDC</option>
+            </select>
+            <p class="error" id="courseError"></p>
+
+            <label for="">Feedback</label>
+            <textarea name="" id="feedback"></textarea>
+            <p class="error" id="feedbackError"></p>
+
+            <button type="submit">Submit Feedback</button>
+            <button type="button" id="deleteBtn">Delete Stored Data</button>
+
+        </form>
+
+        <h2 id="sessionUser">Current Session User: None</h2>
+
+        <h1>Stored Feedback</h1>
+
+        <div id="storedData">No feedback stored</div>
+
+    </div>
+
+    <script src="./script.js"></script>
+    
+</body>
+</html>
