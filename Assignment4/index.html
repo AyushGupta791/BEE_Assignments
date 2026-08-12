@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise</title>
+</head>
+<body>
+    <h1>Online Movie Ticket Booking System </h1>
+
+    <script>
+
+        console.log("1. Check Seat Availability");
+        let booking = new Promise(function(resolve, reject){
+            setTimeout(function(){
+                let seatsAvailable = true;
+                if(seatsAvailable){
+                    resolve("2. Select Seats");
+                }else{
+                    reject("No Seats Available");
+                }
+            },4000);
+        });
+
+        booking
+
+                .then(function(message){
+                    console.log(message);
+                    return "3. Process Payment";
+                })
+
+                .then(function(message){
+                    console.log(message);
+                    return "4. Confirm Booking";
+                })
+
+                .then(function(message){
+                    console.log(message);
+                    return "5. Generate Ticket";
+                })
+
+                .then(function(message){
+                    console.log(message);
+                    console.log("6. Thank You.");
+                })
+
+                .catch(function(error){
+                    console.log("Error: ", error);
+                });
+
+    </script>
+    
+</body>
+</html>
