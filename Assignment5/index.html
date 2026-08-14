@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async-Await</title>
+</head>
+<body>
+
+    <h1>Online Exam Result</h1>
+
+    <button onclick="checkResult()">
+        Check Result
+    </button>
+
+    <p id="p"></p>
+
+    <script>
+
+        function calculateResult(){
+            // promise is used to show the result that will occur in future and is a solution to callback hell.
+            return new Promise(resolve =>{
+                // Resolve means that our asynchronous function has successfully executed.
+                setTimeout(()=>{
+                    // setTimeout() is used to to enable the task to require time(here 3sec) before it finishes its task.
+                    resolve("Your result is ready! You scored 85 marks.");
+                },3000);
+            });
+        }
+
+        async function checkResult() {
+            // async function executes a asynchronous task and returns a promise.
+            let para = document.getElementById("p");
+            para.innerText = "Calculating your result";
+
+            const result = await calculateResult();
+            // await is used inside async function and it halts the async function(checkResult) until the function written after await(calculateResult) finish executing.
+            para.innerText = result;
+            
+        }
+
+    </script>
+    
+</body>
+</html>
